@@ -15,24 +15,13 @@ body{margin:0;font-family:Arial;}
 .tabs button,.actions button{flex:1;padding:8px;border:none;background:#555;color:#fff;}
 .tabs button.active{background:#00aaff;}
 
-.container{
-  position:relative;
-  max-width:900px;
-  margin:auto;
-  aspect-ratio: 3 / 4; /* 🔥 THIS is the fix */
-}
+.container{position:relative;max-width:900px;margin:auto;}
 .bg-img{
   width:100%;
   height:auto;
   display:block;
 }
-.overlay{
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  bottom:0;
-}
+.overlay{position:absolute;top:0;left:0;width:100%;height:100%;}
 
 .number{
   position:absolute;
@@ -109,44 +98,93 @@ function get(k){
   try{return JSON.parse(localStorage.getItem(k))||null;}
   catch{return null;}
 }
+const positions = {
+  1:{x:0.1672,y:0.1650},2:{x:0.1680,y:0.2031},3:{x:0.1677,y:0.2410},4:{x:0.1689,y:0.2791},
+  5:{x:0.1689,y:0.3230},6:{x:0.2191,y:0.1655},7:{x:0.2205,y:0.2036},8:{x:0.2222,y:0.2407},
+  9:{x:0.2216,y:0.2778},10:{x:0.2209,y:0.3234},11:{x:0.2743,y:0.1653},12:{x:0.2739,y:0.2037},
+  13:{x:0.2766,y:0.2414},14:{x:0.2765,y:0.2788},15:{x:0.2746,y:0.3225},16:{x:0.3299,y:0.1650},
+  17:{x:0.3284,y:0.2028},18:{x:0.3322,y:0.2416},19:{x:0.3279,y:0.3231},20:{x:0.3917,y:0.2098},
+  21:{x:0.3921,y:0.2476},22:{x:0.3927,y:0.2851},23:{x:0.3955,y:0.3226},24:{x:0.5688,y:0.1718},
+  25:{x:0.5688,y:0.2094},26:{x:0.5680,y:0.2474},27:{x:0.5659,y:0.2859},28:{x:0.5688,y:0.3238},
+  29:{x:0.6333,y:0.1661},30:{x:0.6311,y:0.2037},31:{x:0.6285,y:0.2415},32:{x:0.6296,y:0.3231},
+  33:{x:0.6875,y:0.1661},34:{x:0.6849,y:0.2035},35:{x:0.6811,y:0.2413},36:{x:0.6837,y:0.2788},
+  37:{x:0.6837,y:0.3229},38:{x:0.7409,y:0.1661},39:{x:0.7409,y:0.2028},40:{x:0.7382,y:0.2394},
+  41:{x:0.7390,y:0.2790},42:{x:0.7386,y:0.3227},43:{x:0.7957,y:0.1657},44:{x:0.7954,y:0.2037},
+  45:{x:0.7938,y:0.2402},46:{x:0.7909,y:0.2794},47:{x:0.7950,y:0.3236},
 
+  48:{x:0.1657,y:0.4512},49:{x:0.1670,y:0.4893},50:{x:0.1648,y:0.5268},
+  51:{x:0.2208,y:0.4510},52:{x:0.2214,y:0.4895},53:{x:0.2223,y:0.5262},
+  54:{x:0.2768,y:0.4504},55:{x:0.2768,y:0.4888},56:{x:0.2749,y:0.5268},
+  57:{x:0.3297,y:0.4510},58:{x:0.3307,y:0.4883},59:{x:0.3307,y:0.5264},
+
+  60:{x:0.6302,y:0.4512},61:{x:0.6337,y:0.4881},62:{x:0.6334,y:0.5250},
+  63:{x:0.6875,y:0.4513},64:{x:0.6875,y:0.4888},65:{x:0.6866,y:0.5257},
+  66:{x:0.7408,y:0.4506},67:{x:0.7411,y:0.4890},68:{x:0.7411,y:0.5261},
+  69:{x:0.7956,y:0.4499},70:{x:0.7953,y:0.4883},71:{x:0.7946,y:0.5260},
+
+  72:{x:0.1690,y:0.7422},73:{x:0.1694,y:0.7799},74:{x:0.1677,y:0.8172},
+  75:{x:0.1660,y:0.8553},76:{x:0.1663,y:0.8992},
+
+  77:{x:0.2230,y:0.7418},78:{x:0.2251,y:0.7788},79:{x:0.2237,y:0.8165},
+  80:{x:0.2230,y:0.8546},81:{x:0.2196,y:0.8996},
+
+  82:{x:0.2778,y:0.7420},83:{x:0.2774,y:0.7797},84:{x:0.2774,y:0.8165},
+  85:{x:0.2774,y:0.8548},86:{x:0.2744,y:0.8994},
+
+  87:{x:0.3316,y:0.7425},88:{x:0.3316,y:0.7781},89:{x:0.3319,y:0.8162},
+  90:{x:0.3294,y:0.8993},
+
+  91:{x:0.3924,y:0.7865},92:{x:0.3931,y:0.8237},93:{x:0.3907,y:0.8620},94:{x:0.3914,y:0.8992},
+
+  95:{x:0.5664,y:0.7486},96:{x:0.5677,y:0.7861},97:{x:0.5683,y:0.8231},
+  98:{x:0.5664,y:0.8611},99:{x:0.5696,y:0.8997},
+
+  100:{x:0.6297,y:0.7431},101:{x:0.6300,y:0.7797},102:{x:0.6299,y:0.8171},103:{x:0.6305,y:0.8989},
+
+  104:{x:0.6858,y:0.7426},105:{x:0.6854,y:0.7810},106:{x:0.6844,y:0.8165},
+  107:{x:0.6848,y:0.8562},108:{x:0.6853,y:0.8986},
+
+  109:{x:0.7419,y:0.7422},110:{x:0.7394,y:0.7811},111:{x:0.7382,y:0.8176},
+  112:{x:0.7381,y:0.8565},113:{x:0.7379,y:0.8993},
+
+  114:{x:0.7950,y:0.7437},115:{x:0.7938,y:0.7796},116:{x:0.7931,y:0.8190},
+  117:{x:0.7924,y:0.8558},118:{x:0.7965,y:0.8993}
+};
 /* INIT */
 window.onload = () => {
   const img = document.querySelector(".bg-img");
-
-  function initMarkers(){
-    const overlay = document.getElementById("overlay");
-
-    // 🔥 wait until layout is fully finished
-    requestAnimationFrame(() => {
-
-      overlay.innerHTML = "";
-
-      for(let i=1;i<=118;i++){
-        let el=document.createElement("div");
-        el.className="number";
-        el.innerText=i;
-        el.id="n"+i;
-
-        let p=get("pos_n"+i);
-        let x=p?.x ?? ((i%12)+1)/13;
-        let y=p?.y ?? (Math.floor((i-1)/12)+1)/10;
-
-        el.style.left=(x*100)+"%";
-        el.style.top=(y*100)+"%";
-
-        el.onclick=()=>openModal(i);
-        overlay.appendChild(el);
-      }
-
-      loadAll();
-    });
-  }
 
   img.onload = initMarkers;
 
   if (img.complete) initMarkers();
 };
+
+function initMarkers(){
+  const overlay=document.getElementById("overlay");
+  overlay.innerHTML="";
+
+  for(let i=1;i<=118;i++){
+    let el=document.createElement("div");
+    el.className="number";
+    el.innerText=i;
+    el.id="n"+i;
+
+    let p = positions[i];
+
+if(!p) continue;
+
+let x = p.x;
+let y = p.y;
+
+    el.style.left=(x*100)+"%";
+    el.style.top=(y*100)+"%";
+
+    el.onclick=()=>openModal(i);
+    overlay.appendChild(el);
+  }
+
+  loadAll();
+}
 
 /* LOAD */
 function loadAll(){
